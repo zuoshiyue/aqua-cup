@@ -1,0 +1,15 @@
+{
+  "name": "晨杯 · 每日饮水",
+  "short_name": "晨杯",
+  "description": "每天八杯水 · 饮水提醒与记录",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e9eff7",
+  "theme_color": "#e9eff7",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
