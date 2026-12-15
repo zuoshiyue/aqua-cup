@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9eff7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>设置 · 晨杯</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body class="has-tabbar">
+<div class="app">
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <div class="nav-title">
+        <span class="nav-eyebrow">偏好设置</span>
+        <h1>设置</h1>
+      </div>
+      </div>
+  </header>
+
+  <main class="content">
+    <div class="setting-group-title">目标</div>
+    <div class="list">
+      <div class="row">
+        <div class="row-label">
+          <div class="t">每杯容量</div>
+          <div class="d">一杯水按多少毫升计算</div>
+        </div>
+        <div class="stepper">
+          <button type="button" id="cupMinus">−</button>
+          <span class="n" id="cupVal">250</span>
+          <button type="button" id="cupPlus">+</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-label">
+          <div class="t">每日杯数</div>
+          <div class="d">共 <b id="goalHint">2000</b> ml 净水</div>
+        </div>
+        <div class="stepper">
+          <button type="button" id="cupsMinus">−</button>
+          <span class="n" id="cupsVal">8</span>
+          <button type="button" id="cupsPlus">+</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-label">
+          <div class="t">每日重置时间</div>
+          <div class="d">凌晨 1:00 自动开启新的一天</div>
+        </div>
+        <span class="row-value">01:00</span>
+      </div>
+    </div>
+
+    <div class="setting-group-title">饮品与含水量</div>
+    <div class="list" id="drinkList"></div>
+    <button class="add-drink" id="addDrink" type="button">
+      <svg viewBox="0 0 24 24" style="width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><path d="M12 5v14M5 12h14"/></svg>
+      添加自定义饮品
+    </button>
+
+    <div class="setting-group-title">饮水提醒</div>
+    <div class="list">
+      <div class="row">
+        <div class="row-label">
+          <div class="t">定时提醒</div>
+          <div class="d" id="remindDesc">每隔一段时间提醒你喝水</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="remindToggle">
+          <span class="track"></span>
+        </label>
+      </div>
+      <div class="row" id="remindIntervalRow">
+        <div class="row-label">
+          <div class="t">提醒间隔</div>
+          <div class="d">两次提醒之间的最短时长</div>
+        </div>
+        <div class="segmented" id="intervalSeg">
+          <button type="button" data-v="30">30分</button>
+          <button type="button" data-v="60">1时</button>
+          <button type="button" data-v="90">1.5时</button>
+          <button type="button" data-v="120">2时</button>
+        </div>
+      </div>
+      <div class="row" id="remindWindowRow">
+        <div class="row-label">
+          <div class="t">提醒时段</div>
+          <div class="d" id="windowDesc">09:00 - 21:00 之间提醒</div>
+        </div>
+        <div class="segmented" id="windowSeg">
+          <button type="button" data-v="wake">早</button>
+          <button type="button" data-v="day">全天</button>
+          <button type="button" data-v="night">晚</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="setting-group-title">外观</div>
+    <div class="list">
+      <div class="row">
+        <div class="row-label">
+          <div class="t">主题</div>
+          <div class="d">跟随系统或手动指定</div>
+        </div>
+        <div class="segmented" id="themeSeg">
+          <button type="button" data-v="auto">自动</button>
+          <button type="button" data-v="light">浅色</button>
+          <button type="button" data-v="dark">深色</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-label">
+          <div class="t">触感反馈</div>
+          <div class="d">记录与达标时轻微震动</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="hapticToggle">
+          <span class="track"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="setting-group-title">数据</div>
+    <div class="list">
+      <div class="row row-tap" id="exportRow">
+        <div class="row-label">
+          <div class="t">导出记录</div>
+          <div class="d">复制全部历史记录到剪贴板</div>
+        </div>
+        <span class="chevron">›</span>
+      </div>
+      <div class="row row-tap" id="clearRow">
+        <div class="row-label">
+          <div class="t">清空所有记录</div>
+          <div class="d" id="recordCount">共 0 条记录</div>
+        </div>
+        <span class="chevron">›</span>
+      </div>
+    </div>
+
+    <button class="btn-ghost" id="resetAll" type="button">恢复默认设置</button>
+
+    <p class="footer-note">晨杯 · 每日饮水记录<br>数据保存在本机浏览器中，不会上传</p>
+  </main>
+</div>
+
+<nav class="tabbar" id="tabbar"></nav>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="编辑饮品">
+  <div class="grab"></div>
+  <h3 id="sheetTitle">编辑饮品</h3>
+  <p class="sub">设定含水量占比，饮用量会按比例折算为净水</p>
+  <div class="row-label" style="margin-bottom:8px">
+    <div class="t">名称</div>
+  </div>
+  <input id="nameInput" type="text" maxlength="8" placeholder="饮品名称"
+    style="width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--stroke-soft);background:var(--surface-thin);color:var(--ink);font-size:15px;font-family:inherit;margin-bottom:14px">
+  <div class="row-label" style="margin-bottom:8px">
+    <div class="t">单次默认容量</div>
+  </div>
+  <div class="amount">
+    <button type="button" id="mlMinus">−</button>
+    <div class="val" id="mlVal">250<small>ml</small></div>
+    <button type="button" id="mlPlus">+</button>
+  </div>
+  <div class="row-label" style="margin-bottom:8px">
+    <div class="t">含水量占比 <span id="ratioVal" style="color:var(--accent-deep)">100%</span></div>
+  </div>
+  <input id="ratioInput" type="range" min="30" max="100" step="1" value="100"
+    style="width:100%;accent-color:var(--accent);margin-bottom:6px">
+  <div class="preview" id="drinkPreview">250 ml → 折算净水 <b>250</b> ml</div>
+  <button class="btn-primary" id="saveDrink" type="button">保存</button>
+  <button class="btn-ghost" id="deleteDrink" type="button" style="margin-top:10px">删除此饮品</button>
+</div>
+
+<div class="toast" id="toast"><span id="toastText"></span></div>
+
+<script src="core.js"></script>
+<script src="tabs.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>
