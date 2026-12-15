@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9eff7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>统计 · 晨杯</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body class="has-tabbar">
+<div class="app">
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <div class="nav-title">
+        <span class="nav-eyebrow">数据回顾</span>
+        <h1>统计</h1>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="section" style="margin-top:18px">
+      <div class="stat-grid">
+        <div class="stat-tile hot">
+          <div class="v" id="statStreak">0<span class="u">天</span></div>
+          <div class="l">连续达标</div>
+        </div>
+        <div class="stat-tile cool">
+          <div class="v" id="statAvg">0<span class="u">ml</span></div>
+          <div class="l">日均饮水</div>
+        </div>
+        <div class="stat-tile">
+          <div class="v" id="statRate">0<span class="u">%</span></div>
+          <div class="l">达标率</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>每日饮水</h2>
+        <div class="segmented" id="rangeSeg">
+          <button type="button" data-v="7">7 天</button>
+          <button type="button" data-v="30">30 天</button>
+        </div>
+      </div>
+      <div class="card chart-card">
+        <div class="chart-head">
+          <span class="chart-title" id="chartTitle">最近 7 天</span>
+          <span class="chart-legend"><i class="goal"></i>目标线</span>
+        </div>
+        <div class="bars" id="bars"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>饮品构成</h2>
+        <span class="section-hint" id="bdHint">最近 7 天</span>
+      </div>
+      <div class="card" style="padding:16px">
+        <div class="breakdown" id="breakdown"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>饮水热力</h2>
+        <span class="section-hint">最近 5 周</span>
+      </div>
+      <div class="card" style="padding:16px">
+        <div class="heat-wrap">
+          <div class="heat-cols"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+          <div class="heat" id="heat"></div>
+        </div>
+        <div class="legend-scale">
+          <span>少</span>
+          <i style="background:var(--stroke-soft)"></i>
+          <i style="background:rgba(56,195,207,.25)"></i>
+          <i style="background:rgba(56,195,207,.5)"></i>
+          <i style="background:rgba(56,195,207,.75)"></i>
+          <i style="background:var(--accent-deep)"></i>
+          <span>多</span>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">最长连续达标 <b id="statBest">0</b> 天<br>数据保存在本机浏览器中</p>
+  </main>
+</div>
+
+<nav class="tabbar" id="tabbar"></nav>
+
+<script src="core.js"></script>
+<script src="tabs.js"></script>
+<script src="stats.js"></script>
+</body>
+</html>
